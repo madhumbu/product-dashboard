@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Dashboard - Modified</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #1c1624; /* darker purple theme */
+            color: #c7c0d9;
+            margin: 0;
+            padding: 20px;
+        }
+        .dashboard-wrapper {
+            background-color: #2a2134;
+            border-radius: 8px;
+            overflow: hidden;
+            max-width: 1400px;
+            margin: auto;
+        }
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #3c2f50;
+            padding: 12px 25px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #36d6b5; /* teal accent */
+        }
+        .user-profile {
+            color: #fff;
+        }
+        .nav-bar {
+            display: flex;
+            background-color: #2a2134;
+            padding: 0 15px;
+            border-bottom: 1px solid #3c2f50;
+        }
+        .nav-bar a {
+            color: #aaa0bb;
+            text-decoration: none;
+            padding: 15px 12px;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-bar a.active {
+            color: #fff;
+            border-bottom: 3px solid #36d6b5;
+        }
+        .nav-bar a:hover {
+            color: #fff;
+        }
+        .content-area {
+            padding: 25px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .data-table th, .data-table td {
+            text-align: left;
+            padding: 16px 10px;
+            border-bottom: 1px solid #3c2f50;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        .data-table thead th {
+            color: #9f92b5;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .data-table tbody tr:hover {
+            background-color: #342843;
+        }
+        .month-group-row td {
+            background-color: #32284a;
+            color: #e0d7f0;
+            font-weight: 700;
+            font-size: 15px;
+            padding-left: 15px;
+        }
+        .company-name, .contact-name {
+            color: #e0d7f0;
+            font-weight: 500;
+        }
+        .address-link {
+            color: #36d6b5;
+            text-decoration: none;
+        }
+        .address-link:hover {
+            text-decoration: underline;
+        }
+        .status-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 10px;
+            color: #fff;
+        }
+        .status-success { background-color: #43a047; }
+        .status-pending { background-color: #ffb300; color: #222; }
+        .status-alert { background-color: #e53935; }
+        .status-archived { background-color: #607d8b; }
+        .fa-sort {
+            margin-left: 5px;
+            color: #85789b;
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard-wrapper">
+    <header class="main-header">
+        <div class="logo">NovaDash</div>
+        <div class="user-profile">Alex Morgan</div>
+    </header>
+    <nav class="nav-bar">
+        <a href="#" class="active"><i class="fas fa-tachometer-alt"></i>Dashboard</a>
+        <a href="#"><i class="fas fa-users"></i>Clients</a>
+        <a href="#"><i class="fas fa-exclamation-circle"></i>Issues</a>
+        <a href="#"><i class="fas fa-folder-open"></i>Projects</a>
+        <a href="#"><i class="fas fa-archive"></i>Archive</a>
+        <a href="#"><i class="fas fa-trash-alt"></i>Removed</a>
+        <a href="#"><i class="fas fa-chart-line"></i>Reports</a>
+        <a href="#"><i class="fas fa-tasks"></i>Tasks</a>
+        <a href="#"><i class="fas fa-filter"></i>Filters</a>
+        <a href="#"><i class="fas fa-chart-pie"></i>Analytics</a>
+    </nav>
+    <main class="content-area">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Client</th>
+                    <th>Organization</th>
+                    <th>Contact</th>
+                    <th>Location</th>
+                    <th>Revenue</th>
+                    <th>Tax</th>
+                    <th>Total <i class="fas fa-sort"></i></th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="month-group-row"><td colspan="8">January 2025</td></tr>
+                <tr>
+                    <td>Alpha Systems</td>
+                    <td class="company-name">NextGen Tech</td>
+                    <td class="contact-name">Jordan Smith</td>
+                    <td>45 Innovation Way, Austin, TX</td>
+                    <td>$120,500</td>
+                    <td>$8,200</td>
+                    <td>$128,700</td>
+                    <td><span class="status-badge status-success">SUCCESS</span></td>
+                </tr>
+                <tr>
+                    <td>BetaSoft</td>
+                    <td class="company-name">Skyline Ltd.</td>
+                    <td class="contact-name">Priya Mehta</td>
+                    <td>22 Bay Street, Toronto, ON</td>
+                    <td>$89,400</td>
+                    <td>--</td>
+                    <td>$89,400</td>
+                    <td><span class="status-badge status-pending">PENDING</span></td>
+                </tr>
+                <tr class="month-group-row"><td colspan="8">February 2025</td></tr>
+                <tr>
+                    <td>CyberEdge</td>
+                    <td class="company-name">Quantum Corp</td>
+                    <td class="contact-name">Liam Chen</td>
+                    <td><a href="#" class="address-link">78 Market Road, San Francisco, CA</a></td>
+                    <td>$210,300</td>
+                    <td>$15,900</td>
+                    <td>$226,200</td>
+                    <td><span class="status-badge status-alert">ALERT</span></td>
+                </tr>
+                <tr>
+                    <td>DeltaWare</td>
+                    <td class="company-name">Orion Inc.</td>
+                    <td class="contact-name">Sophia Lopez</td>
+                    <td>330 Madison Ave, New York, NY</td>
+                    <td>$300,000</td>
+                    <td>$20,000</td>
+                    <td>$320,000</td>
+                    <td><span class="status-badge status-archived">ARCHIVED</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </main>
+</div>
+</body>
+</html>
